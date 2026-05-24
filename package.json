@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "download-models": "node download-models.js"
+  },
+  "dependencies": {
+    "face-api.js": "^0.22.2"
+  }
+} 

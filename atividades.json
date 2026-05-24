@@ -1,0 +1,17 @@
+[
+    {
+        "id": "69ef6fed273a6",
+        "objetivo": "Inserir os dados de pagamentos dos beneficiários no ficheiro Ticket",
+        "data_inicio": "2026-03-26",
+        "data_fim": "2026-04-27",
+        "autor": "Rainha Clara Kwenha Francisco",
+        "participantes": "Sawa, Neide, Bernarda e Júlia",
+        "constrangimentos": "Dificuldade no acesso a internet em boas condições",
+        "detalhes": [
+            {
+                "atividade": "Actualizar os dados de pagamento dos beneficiários no ficheiro ticket.",
+                "resultado": "Dos 67 bairros previstos, cerca de 62 foram inseridos o que corresponde a 90%. Distribuidos entre os dois Municípios (Iona e Tômbwa)"
+            }
+        ]
+    }
+]

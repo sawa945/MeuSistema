@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropdown de Beneficiários</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f4f4f4;
+            margin: 0;
+        }
+
+        .dropdown-container {
+            position: relative;
+            width: 300px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .dropdown-header {
+            padding: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .dropdown-header.active {
+            border-bottom: none; /* Remove a borda quando o dropdown está aberto */
+        }
+
+        .dropdown-header::after {
+            content: '▼'; /* Seta para baixo */
+            font-size: 0.8em;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown-header.active::after {
+            transform: rotate(180deg); /* Seta para cima quando ativo */
+        }
+
+        .dropdown-list {
+            max-height: 200px;
+            overflow-y: auto;
+            border-top: 1px solid #eee;
+            display: none; /* Escondido por padrão */
+        }
+
+        .dropdown-list.show {
+            display: block; /* Mostra quando a classe 'show' é adicionada */
+        }
+
+        .dropdown-list input[type="text"] {
+            width: calc(100% - 20px);
+            padding: 8px 10px;
+            margin: 10px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            box-sizing: border-box; /* Garante que o padding não aumente a largura */
+        }
+
+        .dropdown-list ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .dropdown-list li {
+            padding: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .dropdown-list li:hover {
+            background-color: #f0f0f0;
+        }
+
+        .dropdown-list li.selected {
+            background-color: #e0f2f7; /* Cor para item selecionado */
+            font-weight: bold;
+        }
+
+        .dropdown-list li.hidden {
+            display: none; /* Esconde itens que não correspondem à pesquisa */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dropdown-container">
+        <div class="dropdown-header" id="dropdownHeader">
+            <span id="selectedBeneficiary">Selecionar Beneficiário</span>
+        </div>
+        <div class="dropdown-list" id="dropdownList">
+            <input type="text" id="searchInput" placeholder="Pesquisar beneficiário...">
+            <ul id="beneficiaryList">
+                <li data-value="joao_silva">João Silva</li>
+                <li data-value="maria_santos">Maria Santos</li>
+                <li data-value="pedro_almeida">Pedro Almeida</li>
+                <li data-value="ana_costa">Ana Costa</li>
+                <li data-value="carlos_fernandes">Carlos Fernandes</li>
+                <li data-value="sofia_gomes">Sofia Gomes</li>
+                <li data-value="ricardo_martins">Ricardo Martins</li>
+                <li data-value="beatriz_nunes">Beatriz Nunes</li>
+                <li data-value="diogo_pereira">Diogo Pereira</li>
+                <li data-value="elena_rodrigues">Elena Rodrigues</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const dropdownHeader = document.getElementById('dropdownHeader');
+        const dropdownList = document.getElementById('dropdownList');
+        const selectedBeneficiarySpan = document.getElementById('selectedBeneficiary');
+        const beneficiaryList = document.getElementById('beneficiaryList');
+        const searchInput = document.getElementById('searchInput');
+
+        // Toggle dropdown visibility
+        dropdownHeader.addEventListener('click', () => {
+            dropdownList.classList.toggle('show');
+            dropdownHeader.classList.toggle('active');
+        });
+
+        // Handle item selection
+        beneficiaryList.addEventListener('click', (event) => {
+            if (event.target.tagName === 'LI') {
+                const selectedValue = event.target.dataset.value;
+                const selectedText = event.target.textContent;
+
+                // Atualiza o texto no header
+                selectedBeneficiarySpan.textContent = selectedText;
+
+                // Remove a classe 'selected' de todos os itens
+                Array.from(beneficiaryList.children).forEach(li => {
+                    li.classList.remove('selected');
+                });
+
+                // Adiciona a classe 'selected' ao item clicado
+                event.target.classList.add('selected');
+
+                // Esconde o dropdown
+                dropdownList.classList.remove('show');
+                dropdownHeader.classList.remove('active');
+
+                // Opcional: Você pode usar o selectedValue aqui para enviar para um formulário ou processar
+                console.log('Beneficiário selecionado:', selectedText, 'Valor:', selectedValue);
+            }
+        });
+
+        // Filter list based on search input
+        searchInput.addEventListener('keyup', (event) => {
+            const searchTerm = event.target.value.toLowerCase();
+            Array.from(beneficiaryList.children).forEach(li => {
+                const beneficiaryName = li.textContent.toLowerCase();
+                if (beneficiaryName.includes(searchTerm)) {
+                    li.classList.remove('hidden');
+                } else {
+                    li.classList.add('hidden');
+                }
+            });
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!dropdownContainer.contains(event.target)) {
+                dropdownList.classList.remove('show');
+                dropdownHeader.classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+</html>
